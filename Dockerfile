@@ -16,7 +16,7 @@ COPY Cargo.toml Cargo.lock ./
 COPY src ./src
 RUN cargo build --release --locked --bin sekai-apphash
 
-FROM alpine:3.24
+FROM alpine:3.25
 # Unpinned on purpose: exact Alpine package pins break the build whenever the
 # branch ships a fix (tzdata moves several times a year).
 RUN apk --no-cache add ca-certificates tzdata \
